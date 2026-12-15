@@ -1,0 +1,66 @@
+/* =========================================================
+   Labels and subheadings: Nothing You Could Do, a joined pen
+   handwriting, against the tight grotesk headlines.
+   Instrument Serif italic covers letters it lacks. Loaded last on every page so it wins.
+   ========================================================= */
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:"Nothing You Could Do";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/nothing-you-could-do-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122}
+:root{--note:"Nothing You Could Do","Instrument Serif","Iowan Old Style",Georgia,cursive}
+
+/* every small label */
+.mono,.kicker,.eyebrow,.ch-no,.ut-kick,.ut-r,.ut-lh,.hw-kick,.peek-tag,.tkind,.fm-n,.f-lab,
+.scroll-cue span,.cc-h,.tools th,.avail,.tf,.used li,.ccards .v,.ut-tag,.cmp-l,.cmp-r,.sprints .mono,.next-track .mono,.p-facts .mono,.p-band .mono,.back.mono{
+  font-family:var(--note)!important;font-style:normal!important;font-weight:400!important;font-stretch:normal!important;
+  letter-spacing:0!important;text-transform:none!important;font-size:18px!important;line-height:1.35!important;-webkit-text-stroke:.25px currentColor}
+
+/* section openers get more presence */
+.ch-no,.kicker,.ut-kick,.hw-kick,.peek-tag,.eyebrow{font-size:clamp(22px,1.9vw,28px)!important;line-height:1.25!important;-webkit-text-stroke:.35px currentColor}
+.ch-no{text-transform:lowercase!important}
+.p-facts .mono{font-size:18px!important;margin-bottom:4px!important}
+.tkind,.used li,.tf,.ut-r,.ut-lh,.fm-n,.f-lab,.tools th{font-size:17px!important}
+.scroll-cue span{font-size:18px!important}
+
+/* no pulsing dots: availability gets a hand-drawn wavy underline instead */
+.status{animation:none!important;box-shadow:none!important}
+.role-line .avail::before,.radio .avail::before,.peek-tag::before{display:none!important}
+.role-line .avail,.radio .avail{font-size:clamp(20px,1.6vw,24px)!important;text-decoration:underline wavy color-mix(in srgb,var(--meter-ink) 70%,transparent) 1.5px;text-underline-offset:6px}
+.peek-tag{color:var(--rec-ink)}
+
+/* more of the handwriting: section asides and the sign-off */
+.hand-sub,.sightline .sl-txt span{font-family:var(--note)!important;font-style:normal!important;font-weight:400!important;font-stretch:normal!important;letter-spacing:0!important;text-transform:none!important;-webkit-text-stroke:.3px currentColor}
+.sec-head .hand-sub{max-width:440px;font-size:clamp(20px,1.7vw,25px);line-height:1.35;color:var(--rec-ink);rotate:-1.5deg;transform-origin:left bottom;padding-bottom:6px}
+.sightline .sl-txt span{font-size:clamp(20px,1.6vw,24px)!important;line-height:1.2;color:var(--rec-ink);rotate:-2deg;transform-origin:left center}
+
+/* Hero twist: the last word is handwritten, like a note signed on the studio door */
+h1.hl em{font-family:var(--note);font-weight:400!important;font-style:italic;font-synthesis:none;letter-spacing:0;
+  font-size:1.18em;line-height:.8;color:var(--rec-ink);-webkit-text-stroke:.018em currentColor;
+  display:inline-block;transform:rotate(-5deg) translateY(.05em);position:relative;padding:0 .06em}
+h1.hl .w:has(em){padding:.22em .14em .5em;margin:-.22em -.14em -.5em}
+h1.hl em::after{content:"";position:absolute;left:4%;right:-2%;bottom:-.08em;height:.16em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 40 4, 90 3, 130 7 S 185 12, 197 5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11 C 40 4, 90 3, 130 7 S 185 12, 197 5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  clip-path:inset(0 100% 0 0);animation:hl-swash .7s cubic-bezier(.6,0,.2,1) 1.5s forwards}
+@keyframes hl-swash{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){h1.hl em::after{animation:none;clip-path:none}}
+.hero .hero-copy h1.hl{padding-bottom:.16em}
+
+/* Scroll eye in the header (replaces the bar counter) */
+.lcd.scout{position:relative;display:flex;align-items:center;gap:9px;background:#0A0A09;border:1px solid var(--line);border-radius:999px;padding:4px 16px 4px 9px;overflow:hidden;min-height:34px}
+.lcd.scout .sc-l{background:none;border:0;padding:0;min-width:0;border-radius:0;text-align:left;font-family:var(--note);font-size:17px;line-height:1;color:var(--meter-ink);white-space:nowrap;-webkit-text-stroke:.3px currentColor;transition:opacity .18s,transform .18s;display:inline-block}
+.lcd.scout .sc-l.swap{opacity:0;transform:translateY(6px)}
+.sc-eye{display:block;flex:none;overflow:visible}
+.sc-white{fill:var(--paper)}
+.sc-or{fill:var(--rec)}
+.sc-pu{fill:#0F0F0E}
+.sc-hi{fill:#fff;opacity:.9}
+.sc-lid{fill:none;stroke:var(--rec);stroke-width:1.6;stroke-linecap:round}
+.sc-bar{position:absolute;left:12px;right:12px;bottom:3px;height:1.5px;border-radius:2px;background:var(--meter-ink);opacity:.75;transform:scaleX(0);transform-origin:left}
+@media (max-width:900px){
+  .lcd.scout{display:flex;position:absolute;left:104px;top:50%;transform:translateY(-50%);padding:4px 10px;gap:0;min-height:30px}
+  .lcd.scout .sc-l{display:none}
+  .sc-bar{left:8px;right:8px;bottom:2px}
+}
+.lcd.scout{pointer-events:none}

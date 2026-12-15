@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="no-js" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Miles case study: Long COVID health app and smartwatch UX · Akif Abbas, UX designer</title>
+<meta content="Miles: a healthcare companion app and smartwatch flow for young people with Long COVID, built around their energy. User research, interaction design and a high-fidelity prototype by Akif Abbas." name="description"/>
+<meta content="healthcare UX, health app, Long COVID, wellbeing, smartwatch, wearable UX, mobile app design, interaction design, prototyping" name="keywords"/>
+<meta content="Miles case study: Long COVID health app and smartwatch UX · Akif Abbas, UX designer" property="og:title"/>
+<meta content="Miles: a healthcare companion app and smartwatch flow for young people with Long COVID, built around their energy. User research, interaction design and a high-fidelity prototype by Akif Abbas." property="og:description"/>
+<meta content="Miles case study: Long COVID health app and smartwatch UX · Akif Abbas, UX designer" name="twitter:title"/>
+<meta content="Miles: a healthcare companion app and smartwatch flow for young people with Long COVID, built around their energy. User research, interaction design and a high-fidelity prototype by Akif Abbas." name="twitter:description"/>
+<meta content="#EEF5F0" name="theme-color"/>
+<script>(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t='dark'}document.documentElement.setAttribute('data-theme',t)})()</script>
+<meta content="https://akifabbas.com/assets/og-image.png" property="og:image"/>
+<meta content="website" property="og:type"/>
+<meta content="https://akifabbas.com/work/project-3.html" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+
+
+
+
+
+
+<link href="https://akifabbas.com/work/project-3.html" hreflang="x-default" rel="alternate"/>
+<link href="https://akifabbas.com/ru/work/project-3.html" hreflang="ru" rel="alternate"/>
+<link href="https://akifabbas.com/az/work/project-3.html" hreflang="az" rel="alternate"/>
+<link href="https://akifabbas.com/nl/work/project-3.html" hreflang="nl" rel="alternate"/>
+<link href="https://akifabbas.com/work/project-3.html" hreflang="en" rel="alternate"/>
+<link href="https://akifabbas.com/work/project-3.html" rel="canonical"/>
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="../assets/fonts/nothing-you-could-do-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/vendor/lenis.css" rel="stylesheet"/>
+<link href="../assets/site.css" rel="stylesheet"/>
+<link href="../assets/bits.css" rel="stylesheet"/>
+<link href="../assets/miles.css" rel="stylesheet"/>
+<link href="../assets/labels.css" rel="stylesheet"/>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Miles", "headline": "Miles case study: Long COVID health app and smartwatch UX · Akif Abbas, UX designer", "url": "https://akifabbas.com/work/project-3.html", "description": "Miles: a healthcare companion app and smartwatch flow for young people with Long COVID, built around their energy. User research, interaction design and a high-fidelity prototype by Akif Abbas.", "keywords": "healthcare UX, health app, Long COVID, wellbeing, smartwatch, wearable UX, mobile app design, interaction design, prototyping", "genre": "UX design case study", "author": {"@type": "Person", "name": "Akif Abbas", "url": "https://akifabbas.com/", "jobTitle": "Junior UX designer"}}</script>
+</head>
+<body class="mls" data-base="../" data-page="project" data-path="work/project-3.html" data-root="../" data-slug="project-3">
+<header class="transport">
+<a class="brand" href="../index.html"><span class="brand-mark" data-mark=""></span>Akif Abbas<span aria-label="Available for work" class="status" data-hint="Available"></span></a>
+<div aria-hidden="true" class="lcd"><span class="pos" id="pos">001.1.1</span></div>
+<div class="t-right">
+<div aria-label="Version" class="mix-toggle" role="group">
+<a data-cursor="Skim" data-hint="60-second version" href="../radio.html">In short</a>
+<a aria-current="page" href="../index.html">Extended</a>
+</div>
+<button aria-label="Play or stop my track, Can’t Stay Away" aria-pressed="false" class="chip icon" data-cursor="Play" data-sound="" type="button"><span class="tri"></span></button>
+<div class="lang" data-lang-menu=""><button aria-expanded="false" aria-haspopup="true" aria-label="Language" class="chip lang-btn" data-cursor="Language" type="button">EN</button><ul class="lang-menu" hidden=""></ul></div>
+<button class="chip icon theme-btn" data-cursor="Theme" data-theme-toggle="" type="button"><svg aria-hidden="true" class="sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg><svg aria-hidden="true" class="moon" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path></svg></button>
+</div>
+</header>
+<main id="top">
+<section class="p-hero">
+<div class="p-band">
+<svg aria-hidden="true" class="hb" preserveaspectratio="none" viewbox="0 0 1000 90"><path d="M0 45 H300 L320 45 L335 15 L350 75 L365 30 L378 45 H640 L660 45 L675 10 L690 80 L705 30 L718 45 H1000"></path></svg>
+<div aria-hidden="true" class="hero-phones">
+<img alt="" height="850" src="../assets/img/miles/home-regular.webp" width="437"/>
+<img alt="" height="850" src="../assets/img/miles/hr-alert.webp" width="437"/>
+<img alt="" height="850" src="../assets/img/miles/home-low.webp" width="437"/>
+</div>
+<span class="mono">Track <span data-p="no">03</span> · <span data-p="tag">Health app · Client project</span></span>
+<svg aria-hidden="true" preserveaspectratio="none" viewbox="0 0 100 100"><path d="" id="bandWave"></path></svg>
+<div aria-hidden="true" class="ph-head"></div>
+</div>
+<div class="p-title">
+<div>
+<a class="back mono" href="../index.html#work">Back to work</a>
+<h1 data-p="title">Miles</h1>
+<p class="lede" data-p="summary">A companion app and watch flow for young people with Long COVID, built around their energy, not their to-do list.</p>
+</div>
+<div class="p-metric"><b data-p="metric"></b><span class="mono" data-p="metric-label"></span></div>
+</div>
+<div class="p-facts">
+<div><span class="mono">Role</span><span>Solo designer, research to Hi-Fi prototype</span></div>
+<div><span class="mono">Client</span><span>Stichting Bestaanskracht and Miles</span></div>
+<div><span class="mono">Timeline</span><span>One semester, 2025</span></div>
+<div><span class="mono">Tools</span><span>Figma, Miro, Teams</span></div>
+</div>
+<div class="p-keys">
+<div><span class="mono">Industry</span><span>Healthcare · Long COVID · Wellbeing</span></div>
+<div><span class="mono">Skills</span><span>User research · Mobile app design · Smartwatch UX · Interaction design · High-fidelity prototyping</span></div>
+</div>
+</section>
+<nav aria-label="Process stages" class="process">
+<div class="proc-track">
+<a data-cursor="Jump" href="#research"><span class="fill"></span><span>Research</span></a>
+<a data-cursor="Jump" href="#design"><span class="fill"></span><span>Design</span></a>
+<a data-cursor="Jump" href="#safety"><span class="fill"></span><span>Safety</span></a>
+<a data-cursor="Jump" href="#testing"><span class="fill"></span><span>Testing</span></a>
+</div>
+</nav>
+<!-- ================= PROBLEM ================= -->
+<section class="chapter" data-watch-say="I'm the Miles watch. I notice what your body won't say." id="problem">
+<div class="txt sticky">
+<span class="kicker">The problem</span>
+<h2 class="rv">Energy that won't keep a schedule</h2>
+<p class="rv">Miles already makes a watch and app for people with brain injury. My brief: a companion app for young people with Long COVID, where energy can vanish halfway through the day.</p>
+</div>
+<div class="media">
+<div class="mcard eday rv" id="eday">
+<h3>One day from a participant's energy journal</h3>
+<svg aria-label="Energy from 0 to 10 across one day: 4 at 8:00, peaking at 5 at 11:30, crashing to 1 at 16:00 and ending at 1 at 22:00" role="img" viewbox="0 0 640 260">
+<defs><lineargradient id="eg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5CBE92" stop-opacity=".35"></stop><stop offset="1" stop-color="#5CBE92" stop-opacity="0"></stop></lineargradient></defs>
+<g class="grid"></g>
+<path class="area" d=""></path>
+<path class="ln" d=""></path>
+<g class="pts"></g>
+</svg>
+</div>
+<div class="facts3 rv">
+<div><b>85%+</b><span>name fatigue as their most disabling symptom</span></div>
+<div><b>0</b><span>clear pattern. Some days are fine, some hit hard</span></div>
+<div><b>16–30</b><span>the target group: studying or working with full schedules</span></div>
+</div>
+</div>
+</section>
+<!-- ================= RESEARCH ================= -->
+<section class="chapter" data-watch-say="Six insights. Number two is why I exist." id="research">
+<div class="txt sticky">
+<span class="ch-no">01 · RESEARCH</span>
+<h2 class="rv">Listening first</h2>
+<p class="rv">Desk research, an in-depth interview, and an energy journal kept across a full day. Then an affinity diagram and an empathy map to find the patterns.</p>
+</div>
+<div class="media">
+<ol class="ins6 rv">
+<li>Energy comes in short, unpredictable bursts, so planning a full day doesn't work.</li>
+<li>Living alone is peaceful, until symptoms hit and it feels unsafe.</li>
+<li>Tech is a lifeline, but only when it's simple and keeps pace with the body.</li>
+<li>Panic builds when there's no early warning or quick way to calm down.</li>
+<li>Support doesn't need to be constant, just there at the right moment.</li>
+<li>Daily life has to be flexible and forgiving, because the body has other plans.</li>
+</ol>
+<figure class="rv"><div class="mshot"><img alt="Affinity diagram grouping sticky notes into energy levels, physical symptoms, mental health, coping strategies, living alone, tools, social life and unpredictability" height="1036" loading="lazy" src="../assets/img/miles/affinity.webp" width="1437"/></div><figcaption>Affinity diagram from the research.</figcaption></figure>
+<div class="dirs rv">
+<div><b>Schedule building</b>A planner without pressure.</div>
+<div><b>Independence</b>Quiet tracking for living alone.</div>
+<div><b>Reassurance</b>Calm, fast, in the moment.</div>
+<div class="won" style="grid-column:1/-1"><b>Energy level support</b>It connects all three, and it's where people struggle most.</div>
+</div>
+</div>
+</section>
+<!-- ================= DESIGN ================= -->
+<section class="chapter" data-watch-say="Low on energy? The app gets quieter too." id="design">
+<div class="txt sticky">
+<span class="ch-no">02 · DESIGN</span>
+<h2 class="rv">An app that adapts to the day</h2>
+<p class="rv">The key idea: two home screens. Regular mode for busy, good days. Low-effort mode for bad ones, with fewer choices and only what matters.</p>
+</div>
+<div class="media">
+<div class="mcard modesw rv" data-m="reg" id="modesw">
+<div aria-hidden="true" class="ms-phone">
+<img alt="" class="reg" height="850" src="../assets/img/miles/home-regular.webp" width="437"/>
+<img alt="" class="low" height="850" src="../assets/img/miles/home-low.webp" width="437"/>
+</div>
+<div class="ms-ctrl">
+<div class="energy"><span>Energy</span><div class="batt"><i></i></div></div>
+<div aria-label="Home screen mode" class="toggle" role="group"><button aria-pressed="true" data-cursor="Switch" data-m="reg" type="button">Regular</button><button aria-pressed="false" data-cursor="Switch" data-m="low" type="button">Low-effort</button></div>
+<ul aria-live="polite" class="ms-list">
+<li class="re">Tasks for the day, inbox and to-dos</li>
+<li class="re">AI helper and quick actions</li>
+<li class="re">Everything a busy day needs</li>
+<li class="lo">Just a mood check-in</li>
+<li class="lo">Gentle suggestions to rest</li>
+<li class="lo">Nothing to plan, nothing to chase</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<div class="rail-head"><h2 class="rv">The screens</h2><span class="note">Scroll sideways</span></div>
+<div aria-label="App screens" class="rail" tabindex="0">
+<figure><img alt="Quick check-in asking about feeling, energy and anxiety" height="860" loading="lazy" src="../assets/img/miles/checkin.webp" width="440"/><figcaption>Morning check-in</figcaption></figure>
+<figure><img alt="Ticking off what is already done today" height="860" loading="lazy" src="../assets/img/miles/tickoff.webp" width="440"/><figcaption>What's done already</figcaption></figure>
+<figure><img alt="On a tough day the app offers yoga, music or a book" height="860" loading="lazy" src="../assets/img/miles/tough-day.webp" width="440"/><figcaption>A tough day</figcaption></figure>
+<figure><img alt="A calm custom schedule, with relax mode sent to the Miles watch" height="860" loading="lazy" src="../assets/img/miles/schedule.webp" width="440"/><figcaption>Schedule made for you</figcaption></figure>
+<figure><img alt="Low-effort home with a mood timeline for the day" height="860" loading="lazy" src="../assets/img/miles/home-low-mood.webp" width="440"/><figcaption>Mood through the day</figcaption></figure>
+<figure><img alt="Mood bubbles to tap the current feeling" height="860" loading="lazy" src="../assets/img/miles/mood-bubbles.webp" width="440"/><figcaption>Mood bubbles</figcaption></figure>
+<figure><img alt="Mood check-up with a short journal and activities" height="860" loading="lazy" src="../assets/img/miles/mood-affectionate.webp" width="440"/><figcaption>Mood journal</figcaption></figure>
+<figure><img alt="A friendly confirmation once an emotion is saved" height="860" loading="lazy" src="../assets/img/miles/emotion-added.webp" width="440"/><figcaption>Small reward</figcaption></figure>
+<figure><img alt="Voice AI helper with suggested questions" height="860" loading="lazy" src="../assets/img/miles/ai.webp" width="440"/><figcaption>AI helper</figcaption></figure>
+<figure><img alt="The AI listening and turning speech into a task" height="860" loading="lazy" src="../assets/img/miles/ai-listen.webp" width="440"/><figcaption>Just say it</figcaption></figure>
+<figure><img alt="Task overview in soft colours with a completed workout" height="860" loading="lazy" src="../assets/img/miles/tasks.webp" width="440"/><figcaption>Tasks</figcaption></figure>
+<figure><img alt="Task detail with countdown, progress and to-do list" height="860" loading="lazy" src="../assets/img/miles/task-detail.webp" width="440"/><figcaption>Task detail</figcaption></figure>
+<figure><img alt="Quick status picker while adding a task" height="860" loading="lazy" src="../assets/img/miles/task-status.webp" width="440"/><figcaption>Quick add</figcaption></figure>
+<figure><img alt="Daily recommendations and short helping articles" height="860" loading="lazy" src="../assets/img/miles/wellbeing.webp" width="440"/><figcaption>Helping hand</figcaption></figure>
+<figure><img alt="A ten-minute calming morning yoga class" height="860" loading="lazy" src="../assets/img/miles/yoga.webp" width="440"/><figcaption>Ten-minute calm</figcaption></figure>
+<figure><img alt="Records page showing 86% of tasks completed this month" height="860" loading="lazy" src="../assets/img/miles/records.webp" width="440"/><figcaption>Small wins</figcaption></figure>
+</div>
+<!-- ================= SAFETY ================= -->
+<section class="chapter" data-watch-say="Heart rate rising. I'll check in before you have to ask." id="safety">
+<div class="txt sticky">
+<span class="ch-no">03 · SAFETY</span>
+<h2 class="rv">When the watch notices first</h2>
+<p class="rv">Fainting and panic can come with little warning, and many people live alone. So the watch and app work together: a spike in heart rate starts a calm check-in, then emergency contacts, a call and a location share if needed.</p>
+</div>
+<div class="media">
+<div class="pair rv"><div class="mshot-ph"><img alt="Onboarding step asking the user to set up their Miles watch" height="881" loading="lazy" src="../assets/img/miles/watch-setup.webp" width="467"/></div><p class="note">It starts at onboarding: pair the watch, or skip if you don't have one.</p></div>
+<div class="flow4 rv">
+<figure><img alt="The app noticed an increase in heart rate through the Miles watch" height="850" loading="lazy" src="../assets/img/miles/hr-alert.webp" width="437"/><figcaption>Heart rate spikes</figcaption></figure>
+<figure><img alt="Emergency ticker sent to the watch and close contacts" height="850" loading="lazy" src="../assets/img/miles/emergency-ticker.webp" width="437"/><figcaption>Contacts alerted</figcaption></figure>
+<figure><img alt="Calling emergency with contacts around a countdown" height="850" loading="lazy" src="../assets/img/miles/calling.webp" width="437"/><figcaption>Call</figcaption></figure>
+<figure><img alt="Location shared on a map" height="850" loading="lazy" src="../assets/img/miles/location.webp" width="437"/><figcaption>Location shared</figcaption></figure>
+</div>
+</div>
+</section>
+<!-- ================= USER TESTING ================= -->
+<section class="utest" data-watch-say="Testers called the emergency button reassuring." id="testing">
+<header class="ut-head"><span class="ut-kick">User testing</span><h2 class="rv">Two rounds, real changes</h2><p class="rv">Wireframes first, then the Hi-Fi prototype. Every finding went into a table, and most went into the design.</p></header>
+<div class="ut-stats rv"><div><b>2</b><span>testing rounds</span></div><div><b>5</b><span>participants, aged 21 to 25</span></div><div><b>5</b><span>tasks in the Hi-Fi round</span></div><div><b>6</b><span>changes made</span></div></div>
+<ol class="ut-rounds"><li><span class="ut-r">Round 1</span><b>Wireframes</b><p>Two students. Where would you tap? What is this for?</p></li><li><span class="ut-r">Round 2</span><b>Hi-Fi prototype</b><p>Three people, remote and in person. Add a task, use the AI, try emergency support.</p></li></ol>
+<div class="ut-log"><div class="ut-lh"><span>What we heard</span><span>What changed</span><span></span></div>
+<div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>The plus icon looked like notes</span></p><p class="ut-did">A labelled New Task button</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>No way back from the week view</span></p><p class="ut-did">A back arrow on every screen</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>Emergency was tapped by accident, mistaken for settings</span></p><p class="ut-did">A red Emergency button with text</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>The AI was missed, its purpose unclear</span></p><p class="ut-did">A floating AI button with suggested questions</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>“Calm, but a bit plain”</span></p><p class="ut-did">Soft colour cues tied to energy and mood</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="changed"><p class="ut-heard"><span>Ticking off a task felt flat</span></p><p class="ut-did">A small celebration when it's done</p><em class="ut-tag">Changed</em></div><div class="ut-row rv" data-s="kept"><p class="ut-heard"><span>“You've completed this many tasks” felt motivating</span></p><p class="ut-did">Records and small wins stayed</p><em class="ut-tag">Kept</em></div><div class="ut-row rv" data-s="next"><p class="ut-heard"><span>Swipe between screens, calendar sync, dark mode</span></p><p class="ut-did">Gestures, sync and a dark theme</p><em class="ut-tag">Next</em></div>
+</div>
+<div class="ut-more"><div class="quotes3 rv">
+<p>“Calm, not overwhelming at all. It felt like a breather.”</p>
+<p>“Just knowing the emergency button is there is reassuring.”</p>
+<p>“Like Notion, but less pressure.”</p>
+</div>
+<div class="iter rv" id="iter">
+<div aria-label="Show round" class="toggle" role="group"><button aria-pressed="false" data-cursor="Before" data-r="1" type="button">Round 1</button><button aria-pressed="true" data-cursor="After" data-r="2" type="button">Round 2</button></div>
+<div class="iter-row">
+<figure><div class="iv"><img alt="Round 1 task screen with loud saturated cards" class="r1" height="883" loading="lazy" src="../assets/img/miles/tasks-v1.webp" width="477"/><img alt="Round 2 task screen with soft pastel cards" class="r2" height="847" loading="lazy" src="../assets/img/miles/tasks.webp" width="435"/></div><figcaption>Softer colours, calmer on low days</figcaption></figure>
+<figure><div class="iv"><img alt="Round 1 AI screen with an abstract orbit icon" class="r1" height="877" loading="lazy" src="../assets/img/miles/ai-v1.webp" width="456"/><img alt="Round 2 AI screen with soft blobs and a body pain prompt" class="r2" height="845" loading="lazy" src="../assets/img/miles/ai.webp" width="428"/></div><figcaption>A friendlier AI, with a prompt for pain</figcaption></figure>
+<figure><div class="iv"><img alt="Round 1 plain task added confirmation" class="r1" height="877" loading="lazy" src="../assets/img/miles/task-added-v1.webp" width="447"/><img alt="Round 2 celebratory confirmation with a character" class="r2" height="851" loading="lazy" src="../assets/img/miles/task-added.webp" width="430"/></div><figcaption>Finishing a task now feels like a win</figcaption></figure>
+</div>
+</div></div>
+<figure class="rv"><div class="mshot"><img alt="The Miles project poster showing the main screens, user, strengths, weaknesses and insights" height="2573" loading="lazy" src="../assets/img/miles/poster.webp" style="aspect-ratio:4/3;object-fit:cover;object-position:top" width="1819"/></div><figcaption>The final showcase poster.</figcaption></figure>
+</section>
+<!-- ================= OUTCOME ================= -->
+<section class="outcome" data-watch-say="Take it one moment at a time." id="outcome">
+<h2 class="rv">What came out of it</h2>
+<div class="card rv"><b>2</b><p>home modes, one for good days and one for hard days</p></div>
+<div class="card rv"><b>Hi-Fi</b><p>prototype covering every flow, from check-in to emergency</p></div>
+<div class="card rv"><b>Next</b><p>co-design with more people living with Long COVID</p></div>
+</section>
+<a class="next-track" data-cursor="Next" data-track="" href="#" id="nextTrack">
+<span class="nt-row"><span class="nt-mark" data-mark=""></span><span class="mono">Next track</span></span>
+<h2 id="nextTitle">De Bomenluisteraar</h2>
+<span class="bar"></span>
+</a>
+</main>
+<footer class="foot">
+<span class="f-mark"><span data-mark=""></span>© 2026</span>
+<a data-email-text="" data-mailto="" href="#" style="text-decoration:none"></a>
+<span>Rotterdam <span class="num" id="clock">--:--</span></span>
+<p class="f-about">Akif Abbas, junior UX designer in Rotterdam. Design systems, UX research and Figma to code. Open to jobs, internships and freelance across the Netherlands and remote.</p>
+</footer>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/SplitText.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script src="../assets/config.js"></script>
+<script src="../assets/brand.js"></script>
+<script src="../assets/site.js"></script>
+<script src="../assets/bits.js"></script>
+<script src="../assets/project.js"></script>
+<script src="../assets/miles.js"></script>
+</body>
+</html>

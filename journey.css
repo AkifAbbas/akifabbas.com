@@ -1,0 +1,335 @@
+/* =========================================================
+   JOURNEY: thread, eyelids and the room (homepage only)
+   ========================================================= */
+html.jr main{position:relative;z-index:0}
+.jr-room{position:fixed;inset:0;z-index:-2;pointer-events:none;background:var(--bg);transition:background-color .5s ease}
+.jr-thread{position:absolute;top:0;left:0;z-index:-1;pointer-events:none;overflow:visible}
+.dk-hold{position:relative;z-index:0}
+.jr-thread.jr-pinned{z-index:-1}
+
+/* The line: same orange as the eye, a soft glow underneath */
+.jr-line{fill:none;stroke:var(--rec-ink);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.jr-glow{fill:none;stroke:var(--rec);stroke-width:16;stroke-linecap:round;stroke-linejoin:round;opacity:.16}
+.jr-line.groove{stroke-width:1.8;opacity:.85}
+.jr-glow.groove{opacity:.06}
+.jr-line.swash{stroke-width:4;opacity:1}
+.jr-pen{fill:var(--meter-ink);r:5px;opacity:0;transition:opacity .25s;filter:drop-shadow(0 0 6px var(--meter))}
+.jr-pen.on{opacity:1}
+.jr-dot{fill:var(--bg);stroke:var(--rec-ink);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.jr-dot.on{opacity:1;transform:scale(1)}
+.jr-label{font-family:var(--note);font-size:22px;fill:var(--rec-ink);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s;-webkit-text-stroke:.3px currentColor}
+.jr-label.on{opacity:1;transform:none}
+
+/* The record floor lets the grooves show through */
+html.jr .crate-floor{background:radial-gradient(circle at 50% 50%,rgba(var(--bg-rgb),.35),rgba(var(--bg-rgb),.1) 70%)}
+
+/* Work: the deck opens like eyelids parting (scrubbed by scroll) */
+.jr-eye{
+  --jr-o:0;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0,30 C25,0 75,0 100,30 C75,60 25,60 0,30 Z'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 60' preserveAspectRatio='none'%3E%3Cpath d='M0,30 C25,0 75,0 100,30 C75,60 25,60 0,30 Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;
+  -webkit-mask-size:calc(130% + var(--jr-o)*190%) calc(4% + var(--jr-o)*296%);
+          mask-size:calc(130% + var(--jr-o)*190%) calc(4% + var(--jr-o)*296%);
+}
+
+/* Eyelids: a scrubbed blink that turns the lights down for After hours */
+.jr-lids{position:fixed;inset:0;z-index:58;pointer-events:none;visibility:hidden}
+.jr-lids.on{visibility:visible}
+.jr-lid{position:absolute;left:-12vw;right:-12vw;height:58vh;background:#070706;transform:scaleY(0);will-change:transform}
+.jr-lid.up{top:0;transform-origin:top;border-radius:0 0 50% 50% / 0 0 22vh 22vh;box-shadow:0 3px 0 var(--rec)}
+.jr-lid.lo{bottom:0;transform-origin:bottom;border-radius:50% 50% 0 0 / 22vh 22vh 0 0;box-shadow:0 -3px 0 var(--rec)}
+
+/* Night: After hours is always the studio at night, whatever the theme.
+   The dark backdrop bleeds softly into the chapters around it, so
+   scrolling in feels like the lights going down. */
+#side-work{position:relative}
+#side-work::before{content:"";position:absolute;inset:-22vh 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,transparent,var(--jr-night) 22vh,var(--jr-night) calc(100% - 22vh),transparent)}
+#side-work::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.35;transition:opacity 1.2s ease;
+  background:radial-gradient(40% 50% at 22% 38%,color-mix(in srgb,var(--lilac) 16%,transparent),transparent 70%),
+             radial-gradient(36% 46% at 78% 62%,color-mix(in srgb,var(--rec) 13%,transparent),transparent 70%)}
+html.jr-night #side-work::after{opacity:1}
+html.jr{--jr-night:#0A0A11}
+[data-theme="light"].jr{--jr-night:#121119}
+[data-theme="light"].jr #side-work{
+  --bg:#121119; --panel:#1B1A23; --panel-2:#23222C; --line:#302E39;
+  --paper:#ECE8DF; --body:#C9C5BB; --mute:#8C887E; --dim:#85817A;
+  --rec-ink:#FF6A45; --meter-ink:#B8F05A; --lilac-ink:#C9A7FF; --bg-rgb:18,17,25; color:var(--paper)
+}
+html.jr-night .jr-line.groove,html.jr-night .jr-glow.groove{stroke:#FF6A45}
+
+/* Phones: a lighter line, smaller labels */
+@media (max-width:700px){
+  .jr-line{stroke-width:2.2}
+  .jr-glow{stroke-width:10}
+  .jr-label{font-size:18px}
+  .jr-lid{height:57vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .jr-lids{display:none}
+  .jr-pen{display:none}
+  .jr-label,.jr-dot{transition:none}
+}
+@media print{.jr-thread,.jr-room,.jr-lids{display:none}}
+
+/* Room for the Baku to The Hague route under the Roots intro */
+html.jr .roots-lede{margin-bottom:150px}
+@media (max-width:700px){html.jr .roots-lede{margin-bottom:120px}}
+
+/* More breathing room either side on the homepage: the content sits in a
+   calmer column and the thread has its own lane in the margin */
+body[data-page="home"]{--pad:clamp(30px,8vw,150px)}
+
+/* Contact: Role, Where and When pop up one by one, each in its own colour */
+.bounce .looking > div{--c:var(--rec-ink);position:relative;overflow:hidden;
+  background:color-mix(in srgb,var(--c) 7%,var(--panel));border-color:color-mix(in srgb,var(--c) 35%,var(--line));
+  transition:transform .35s cubic-bezier(.3,1.5,.5,1),border-color .3s}
+.bounce .looking > div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .25s)}
+.bounce .looking > div:nth-child(2){--c:var(--meter-ink)}
+.bounce .looking > div:nth-child(3){--c:var(--lilac-ink)}
+.bounce .looking .mono{color:var(--c)}
+html.jr .bounce .looking:not(.in) > div{opacity:0;transform:translateY(34px) scale(.9) rotate(var(--r,-2deg))}
+.bounce .looking > div:nth-child(2){--r:1.5deg}
+.bounce .looking > div:nth-child(3){--r:-1deg}
+.bounce .looking.in > div{animation:jr-pop .7s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+.bounce .looking.in > div::before{transform:scaleX(1)}
+.bounce .looking > div:nth-child(2){--d:.12s}
+.bounce .looking > div:nth-child(3){--d:.24s}
+@keyframes jr-pop{from{opacity:0;transform:translateY(34px) scale(.9) rotate(var(--r,-2deg))}to{opacity:1;transform:none}}
+@media (hover:hover){.bounce .looking.in > div:hover{transform:translateY(-4px) rotate(var(--r,-2deg));border-color:var(--c)}}
+@media (prefers-reduced-motion:reduce){
+  html.jr .bounce .looking:not(.in) > div{opacity:1;transform:none}
+  .bounce .looking.in > div{animation:none}
+  .bounce .looking > div::before{transform:scaleX(1);transition:none}
+}
+
+/* ---------- Scroll guide: what hover does, scrolling now does too ---------- */
+/* About: lines that have been read stay open; on phones their photos stay in place too */
+html.guided .tracklist li.seen .tl-more{grid-template-rows:1fr}
+html.guided .tracklist li.seen .tl-more p{padding-bottom:16px}
+html.guided .tracklist li.seen .tl-no{color:var(--rec-ink)}
+@media (max-width:1000px){
+  html.guided .tracklist li.seen .taped{display:block;margin:14px auto 26px;opacity:1;scale:1;rotate:var(--tilt)}
+}
+/* Tools: dials turn up in turn */
+.knob.turn{border-color:var(--meter);background:var(--panel-2)}
+.knob.turn .dial{--r:120deg}
+/* How I work card: the hover state, triggered by scroll */
+.peek.lit{transform:translateY(-4px);border-color:var(--rec);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--rec) 60%,transparent)}
+.peek.lit .peek-eye svg{scale:1.12}
+.peek.lit .peek-eye .e-pu{scale:1.35}
+.peek.lit .peek-go::after{translate:4px 0}
+/* Roots: prints straighten up as you read them */
+#wall .pin.lit{rotate:0deg;z-index:3}
+html:not(.no-js) #wall .pin.in.lit{translate:0 -6px}
+/* After hours: the record that's "playing" lifts, slides its disc out and says its name */
+.sleeve.lit{z-index:20}
+.sleeve.lit .cover{scale:1.06;box-shadow:0 26px 50px -18px rgba(0,0,0,.7);transition:scale .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s}
+.sleeve .cover{transition:scale .45s cubic-bezier(.3,1.5,.5,1),box-shadow .45s}
+.sleeve.lit .disc{translate:40px 0;animation:spin 1.8s linear infinite}
+.sleeve::after{content:attr(data-title);position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:center;font-family:var(--note);font-size:20px;line-height:1.1;color:var(--paper);-webkit-text-stroke:.3px currentColor;opacity:0;translate:0 -6px;transition:opacity .35s,translate .35s;pointer-events:none}
+.sleeve.lit::after{opacity:1;translate:0 0}
+.crate-list{padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){.sleeve.lit .disc{animation:none}}
+
+/* ---------- Pacing: calmer transitions for the guided sequences ---------- */
+html.guided .tl-more{transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1)}
+.nd-body{transition:grid-template-rows .5s var(--ease-out)}
+html.guided .tracklist .tl-ti{transition:font-size .6s var(--ease)}
+html.guided .taped{transition:opacity .6s ease,scale .9s cubic-bezier(.25,1.35,.5,1),rotate 1s cubic-bezier(.25,1.3,.45,1)}
+html.guided-wall:not(.no-js) .wall .pin.in{transition:opacity .8s ease,translate 1.4s cubic-bezier(.25,1.3,.45,1),scale 1.4s cubic-bezier(.25,1.3,.45,1),rotate .9s cubic-bezier(.3,1.3,.45,1);transition-delay:calc(var(--k,0)*160ms)}
+html.guided-wall #wall .pin.lit{transition-delay:0s}
+.sleeve.lit .cover,.sleeve .cover{transition:scale .7s cubic-bezier(.3,1.4,.5,1),box-shadow .7s}
+.sleeve .disc{transition:translate .5s var(--ease-out)}
+.sleeve::after{transition:opacity .6s,translate .6s}
+
+/* Work: the front card opens a short summary under its title */
+.card-sum{grid-column:1/-1;display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.4,0,.2,1)}
+.card-sum p{overflow:hidden;min-height:0;font-size:clamp(13px,1.9cqi,15.5px);line-height:1.5;color:var(--body);max-width:62ch;
+  opacity:0;translate:0 10px;transition:opacity .5s ease .15s,translate .6s cubic-bezier(.3,1.3,.5,1) .15s;
+  border-left:2px solid var(--c);padding-left:12px;margin-top:0}
+.dcard.told .card-sum{grid-template-rows:1fr}
+.dcard.told .card-sum p{opacity:1;translate:0 0;margin-top:10px}
+.card-foot{transition:background .5s}
+.dcard.told .card-foot{background:color-mix(in srgb,var(--c) 7%,var(--panel))}
+@media (prefers-reduced-motion:reduce){.card-sum,.card-sum p{transition:none}}
+@media (max-width:700px){
+  .card-foot > p{transition:opacity .4s}
+  .dcard.told .card-foot > p{display:none}
+  .dcard.told .card-sum p{margin-top:6px;font-size:13.5px}
+}
+
+/* Medium screens: photos sit in the page under their line, like on phones */
+@media (min-width:1001px) and (max-width:1199px){
+  html.guided .taped{position:relative;right:auto;top:auto;translate:none;width:min(300px,78vw);margin:0 auto;display:none}
+  html.guided .tracklist li.open .taped,html.guided .tracklist li.seen .taped{display:block;margin:14px auto 26px;opacity:1;scale:1;rotate:var(--tilt)}
+}
+
+/* Contact: a friendlier sign-off, the last word handwritten like the hero's "studio" */
+.bounce h2 em{font-family:var(--note);font-style:italic;font-synthesis:none;font-weight:400;letter-spacing:0;color:var(--rec-ink);
+  font-size:1.12em;line-height:.8;-webkit-text-stroke:.018em currentColor;display:inline-block;transform:rotate(-4deg) translateY(.04em);padding:0 .06em}
+.chat-note{font-family:var(--note);font-size:clamp(19px,2vw,24px);line-height:1.3;color:var(--body);margin:14px 0 34px;-webkit-text-stroke:.3px currentColor;rotate:-1deg;transform-origin:left}
+
+/* ---------- The kit: a shadow board. Every piece has its outline painted on the wall
+   and swings onto it as you reach it. Cousin of the toolbox pegboard, not a copy. ---------- */
+.kit{padding:140px 0 110px;border-top:1px solid var(--line)}
+.kit-board{--wall:var(--panel);--dot:rgba(0,0,0,.55);--tagbg:var(--panel-2,var(--bg));--out:rgba(255,255,255,.16);
+  position:relative;max-width:1180px;width:calc(100% - var(--pad)*2);margin:10px auto 0;padding:clamp(26px,3.4vw,46px) clamp(16px,3vw,44px) clamp(22px,2.6vw,34px);
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"do do" "use speak";gap:clamp(34px,4vw,54px) clamp(28px,4vw,56px);
+  border-radius:24px;border:1px solid var(--line);background:radial-gradient(circle,var(--dot) 2px,transparent 2.6px) 14px 14px/28px 28px,var(--wall)}
+[data-theme="light"] .kit-board{--wall:#EFE9DC;--dot:rgba(58,46,28,.2);--tagbg:#FBF8F1;--out:rgba(58,46,28,.28)}
+/* screws in the corners of the wall */
+.kit-board::before,.kit-board::after{content:"";position:absolute;top:14px;width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(45deg,transparent 44%,rgba(0,0,0,.45) 44% 56%,transparent 56%),radial-gradient(circle at 35% 35%,#d8d4cb,#8f8b82);box-shadow:0 1px 1px rgba(0,0,0,.4)}
+.kit-board::before{left:14px}.kit-board::after{right:14px;rotate:60deg}
+.kb-do{grid-area:do}.kb-use{grid-area:use}.kb-speak{grid-area:speak}
+.kb-skill[data-cat="research"]{--cat:var(--meter-ink)}
+.kb-skill[data-cat="design"]{--cat:var(--lilac-ink)}
+.kb-skill[data-cat="build"]{--cat:#7FA8FF}
+[data-theme="light"] .kb-skill[data-cat="build"]{--cat:#2F5BD3}
+
+/* stencilled zone labels */
+.kb-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 26px;padding-bottom:12px;border-bottom:1.5px dashed var(--out)}
+.kb-no{font-family:var(--mono);font-size:12px;color:var(--rec-ink);letter-spacing:.08em}
+.kb-lt{font-family:var(--display);font-weight:400;font-stretch:115%;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;color:var(--paper);line-height:1}
+.kb-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-left:auto}
+
+/* 01 skills: tags hung on hooks, each over its painted outline */
+.kb-skills{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 18px}
+.kb-skill{position:relative;padding-top:14px;--tilt:-5deg}
+.kb-skill:nth-child(even){--tilt:4deg}.kb-skill:nth-child(3n){--tilt:-3deg}
+.kb-skill::before{content:"";position:absolute;inset:14px 0 0;border:1.5px dashed var(--out);border-radius:10px 10px 14px 14px}
+.kb-skill::after{content:"";position:absolute;left:50%;top:0;width:12px;height:28px;margin-left:-6px;border:2.5px solid var(--mute);border-top:0;border-radius:0 0 8px 8px;z-index:2}
+.kb-tag{position:relative;height:100%;display:grid;align-content:start;gap:6px;padding:28px 16px 16px;border-radius:10px 10px 14px 14px;background:var(--tagbg);
+  border:1px solid var(--line);border-top:3px solid var(--cat);box-shadow:0 16px 26px -18px rgba(0,0,0,.75);transform-origin:50% 8px;
+  transition-property:opacity,translate,rotate,transform,box-shadow;transition-duration:.3s,.75s,1.1s,.35s,.35s;
+  transition-timing-function:var(--ease-out),cubic-bezier(.3,1.45,.45,1),cubic-bezier(.25,1.7,.4,1),var(--ease-out),var(--ease-out);
+  transition-delay:calc(var(--d,0)*65ms),calc(var(--d,0)*65ms),calc(var(--d,0)*65ms),0s,0s}
+.kb-hole{position:absolute;left:50%;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--wall);box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.kb-ic{width:28px;height:28px;fill:none;stroke:var(--cat);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kb-kind{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--cat);margin-top:2px}
+.kb-tag b{font-size:18px;font-weight:500;line-height:1.15;color:var(--paper)}
+.kb-line{font-size:14px;line-height:1.45;color:var(--body)}
+
+/* the empty outline at the end: room on the wall, and the way to the full board */
+.kb-next{position:relative;margin-top:14px;display:grid;place-items:center;border:1.5px dashed var(--out);border-radius:10px 10px 14px 14px;padding:18px}
+.kb-next .pill{background:var(--tagbg)}
+
+/* 02 tools: key tags on two rails */
+.kb-rail{position:relative;padding-top:10px;margin-bottom:22px}
+.kb-rail::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;border-radius:2px;background:linear-gradient(var(--mute),var(--mute)) 0 0/100% 1.5px no-repeat,linear-gradient(var(--line),var(--line)) 0 2px/100% 2px no-repeat}
+.kb-rl{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:10px 0 8px}
+.kb-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:14px 10px}
+.kb-chip{position:relative;font-size:14.5px;color:var(--paper);padding:8px 14px 8px 26px;border-radius:6px 999px 999px 6px;background:var(--tagbg);border:1px solid var(--line);
+  box-shadow:0 10px 18px -14px rgba(0,0,0,.8);transform-origin:12px 50%;--tilt:-8deg;
+  transition-property:opacity,translate,rotate,transform;transition-duration:.3s,.6s,.9s,.3s;
+  transition-timing-function:var(--ease-out),cubic-bezier(.3,1.45,.45,1),cubic-bezier(.25,1.7,.4,1),var(--ease-out);
+  transition-delay:calc(var(--d,0)*45ms),calc(var(--d,0)*45ms),calc(var(--d,0)*45ms),0s}
+.kb-chip:nth-child(even){--tilt:7deg}
+.kb-chip::before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:1.5px solid var(--mute);background:var(--wall)}
+
+/* 03 languages: an engraved plate with level meters */
+.kb-plate{list-style:none;margin:0;padding:6px 18px;border-radius:12px;background:var(--tagbg);border:1px solid var(--line);box-shadow:0 16px 26px -20px rgba(0,0,0,.75)}
+.kb-lang{display:grid;grid-template-columns:minmax(0,1fr) auto 7.4em;align-items:center;gap:14px;padding:11px 0}
+.kb-lang+.kb-lang{border-top:1px dashed var(--line)}
+.kb-lang b{font-weight:500;font-size:16px;color:var(--paper)}
+.kb-lv{font-family:var(--mono);font-size:11.5px;color:var(--mute);text-align:right}
+.kb-meter{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
+.kb-meter i{width:6px;border-radius:1px;background:var(--line);transform-origin:50% 100%}
+.kb-meter i:nth-child(1){height:5px}.kb-meter i:nth-child(2){height:7px}.kb-meter i:nth-child(3){height:9px}.kb-meter i:nth-child(4){height:11.5px}.kb-meter i:nth-child(5){height:14px}
+.kb-lang[data-lv="5"] .kb-meter i,.kb-lang[data-lv="4"] .kb-meter i:nth-child(-n+4),.kb-lang[data-lv="1"] .kb-meter i:nth-child(1){background:var(--rec)}
+.kb-lang .kb-meter i{transition:scale .45s var(--ease-out);transition-delay:calc(var(--d,0)*60ms + var(--b,0)*55ms)}
+.kb-meter i:nth-child(2){--b:1}.kb-meter i:nth-child(3){--b:2}.kb-meter i:nth-child(4){--b:3}.kb-meter i:nth-child(5){--b:4}
+
+/* Before a piece is reached it hangs off its hook; its outline waits on the wall */
+html:not(.no-js) .kb-skill:not(.in) .kb-tag{opacity:0;translate:0 -30px;rotate:var(--tilt)}
+html:not(.no-js) .kb-chip:not(.in){opacity:0;translate:0 -14px;rotate:var(--tilt)}
+html:not(.no-js) .kb-lang:not(.in) .kb-meter i{scale:1 0}
+
+@media (max-width:1000px){
+  .kit-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"do" "use" "speak"}
+  .kb-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .kit{padding:96px 0 80px}
+  .kit-board{border-radius:18px}
+  .kb-skills{grid-template-columns:minmax(0,1fr);gap:30px}
+  .kb-tag{grid-template-columns:28px minmax(0,1fr);column-gap:12px;padding:24px 14px 14px}
+  .kb-ic{grid-row:1/4}
+  .kb-cap{margin-left:0;flex-basis:100%}
+  .kb-next{min-height:110px}
+  .kb-lang{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .kb-lv{grid-column:1/-1;text-align:left;margin-top:-4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kb-tag,.kb-chip,.kb-lang .kb-meter i{transition:none}
+}
+
+/* ---------- About: the full notes as a notebook page that unfolds ---------- */
+/* The button is a little folded note, taped to the page */
+#notesToggle{position:relative;font-family:var(--note);font-size:21px;letter-spacing:0;text-transform:none;font-weight:400;
+  color:#2E2C28;background:#F5EFE1;border:0;border-radius:2px;padding:12px 22px 10px;rotate:-1.5deg;-webkit-text-stroke:.3px currentColor;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.6);transition:rotate .35s,translate .35s,box-shadow .35s}
+#notesToggle::before{content:"";position:absolute;top:-9px;left:50%;width:58px;height:18px;translate:-50% 0;rotate:4deg;background:rgba(236,228,200,.8);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+#notesToggle::after{content:"";position:absolute;right:0;bottom:0;width:14px;height:14px;background:linear-gradient(135deg,#F5EFE1 50%,#D9CFB8 50%);box-shadow:-1px -1px 2px rgba(0,0,0,.08)}
+
+.notes-drawer.open #notesToggle{background:#F5EFE1;color:#D9452B;border-color:transparent;rotate:1deg}
+/* The page itself: lined paper, red margin, handwriting, unfolding from the top */
+.nd-paper{--ink:#2E2C28;position:relative;margin:26px 0 10px;max-width:700px;
+  background-color:#F5EFE1;
+  background-image:linear-gradient(90deg,transparent 44px,rgba(217,69,43,.35) 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 33px,rgba(70,110,170,.18) 33px 34px);
+  background-position:0 0,0 30px;padding:40px 28px 30px 64px;border-radius:3px;rotate:-.6deg;
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 10px 20px -14px rgba(0,0,0,.35);
+  transform-origin:50% 0;transform:perspective(1100px) rotateX(-78deg);opacity:0;
+  transition:transform .5s var(--ease-out),opacity .3s ease}
+.notes-drawer.open .nd-paper{transform:none;opacity:1}
+.notes-drawer.instant .nd-body{transition:none}
+.notes-drawer.open.pre .nd-paper{transform:perspective(1100px) rotateX(-78deg);opacity:0}
+.nd-tape{position:absolute;top:-12px;left:42%;width:100px;height:26px;background:rgba(236,228,200,.8);rotate:-3deg;box-shadow:0 1px 2px rgba(0,0,0,.15);z-index:2}
+.nd-body .nd-paper p{font-family:var(--note);color:var(--ink);font-size:clamp(18px,1.55vw,21px);line-height:34px;margin:0 0 34px;max-width:none;-webkit-text-stroke:.35px currentColor}
+.nd-body .nd-paper p:last-of-type{margin-bottom:0}
+.nd-body .nd-paper .nd-sign{color:#D9452B;font-size:30px;text-align:right;rotate:-4deg;margin-top:6px}
+@media (max-width:700px){
+  .nd-paper{padding:34px 16px 24px 46px;background-image:linear-gradient(90deg,transparent 30px,rgba(217,69,43,.35) 30px 32px,transparent 32px),repeating-linear-gradient(180deg,transparent 0 31px,rgba(70,110,170,.18) 31px 32px)}
+  .nd-body .nd-paper p{font-size:17.5px;line-height:32px;margin-bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){.nd-paper{transition:none;transform:none}.notes-drawer:not(.open) .nd-paper{opacity:0}}
+
+
+/* Hover motion only on devices with a real pointer, so taps on phones never leave things lifted */
+@media (hover:hover) and (pointer:fine){
+#notesToggle:hover{rotate:0deg;translate:0 -2px}
+.kb-skill.in .kb-tag:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:0 30px 40px -24px rgba(0,0,0,.8)}
+.kb-chip.in:hover{transform:rotate(-6deg)}
+.tl-row:hover > :not(.tl-du){translate:8px 0}
+}
+
+
+/* ---------- About: every line and photo keeps its place; lines light up in order and stay ---------- */
+html.tl-guided .tl-more{transition:none}
+html.tl-guided .tracklist .tl-ti{transition:opacity .6s ease}
+html.tl-guided .tracklist .tl-more p,html.tl-guided .tracklist .taped{
+  transition:opacity .7s ease,translate .9s var(--ease-out),scale 1s cubic-bezier(.25,1.3,.5,1),rotate 1.1s cubic-bezier(.25,1.3,.45,1);
+  transition-delay:calc(var(--k,0)*.35s + .05s)}
+html.tl-guided .tracklist .taped{transition-delay:calc(var(--k,0)*.35s + .25s)}
+html.tl-guided:not(.no-js) .tracklist li:not(.lit) .tl-more p{opacity:0;translate:0 14px}
+html.tl-guided:not(.no-js) .tracklist li:not(.lit) .tl-ti{opacity:.45}
+html.tl-guided:not(.no-js) .tracklist li:not(.lit) .tl-no{color:var(--dim)}
+html.tl-guided:not(.no-js) .tracklist li:not(.lit) .taped{opacity:0;scale:.88;rotate:calc(var(--tilt) - 7deg)}
+html.tl-guided .tracklist li.lit .taped{opacity:1;scale:1;rotate:var(--tilt)}
+/* Laptops: each photo sits beside its own line, so photos never swap places */
+@media (min-width:1200px){
+  html.tl-guided .tracklist li{display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,34%,310px);grid-template-rows:auto 1fr;column-gap:30px;align-items:start}
+  html.tl-guided .tracklist li > .tl-row{grid-column:1;grid-row:1}
+  html.tl-guided .tracklist li > .tl-more{grid-column:1;grid-row:2}
+  html.tl-guided .tracklist li > .taped{grid-column:2;grid-row:1/3;position:relative;left:auto;right:auto;top:auto;translate:none;width:100%;margin:20px 0 24px;display:block;transform-origin:50% 20%}
+}
+@media (prefers-reduced-motion:reduce){html.tl-guided .tracklist .tl-more p,html.tl-guided .tracklist .taped{transition:none}}
+
+/* ---------- Notes: the page unfolds slowly, then the paragraphs come in one by one (about 2s) ---------- */
+.nd-paper{transition:transform 1.4s cubic-bezier(.2,.75,.25,1),opacity .7s ease}
+.nd-body .nd-paper p{opacity:0;translate:0 10px;transition:opacity .8s ease,translate .9s var(--ease-out);transition-delay:calc(.55s + var(--i,0)*.28s)}
+.notes-drawer.open:not(.pre) .nd-paper p{opacity:1;translate:0 0}
+.notes-drawer:not(.open) .nd-paper p{transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.nd-body .nd-paper p{transition:none;opacity:1;translate:none}}
