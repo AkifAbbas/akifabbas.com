@@ -1,54 +1,35 @@
-# akifabbas.com
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg">
+  <img alt="Akif Abbas, UX and design systems designer. A music-session timeline with tracks for research, design, system and code." src="assets/banner-dark.svg" width="100%">
+</picture>
 
-## Deploy
-Drag this whole folder onto the Netlify **Deploys** tab, the same as before.
+I'm a UX designer who finishes the job in code. I research the problem, design the screens and build the design system underneath, then carry it into HTML and CSS myself. Lately I also build the AI tooling that does part of that carrying, and the checks that tell you whether its output can be trusted.
 
-## Where to edit
-| What | File |
-|---|---|
-| Email, LinkedIn, SoundCloud, CV link | `assets/config.js` (top) |
-| Project titles, category, one-line summary, key number, colour, specs | `assets/config.js` → `projects` |
-| The full story of each project | `work/project-1.html` to `work/project-4.html` |
-| Crate items (music, uni projects, coded sites) | `assets/config.js` → `crate` |
-| Bio, tools, languages | `index.html` (About) and `radio.html` |
+For a year and a half I worked in the UX team at Damen Shipyards, first as a student worker and then as a graduation intern. I rebuilt their design system so AI agents could read it, and built a Figma-to-code workflow that took a multi-day agency round trip out of early design iterations. The UX team now uses it as their base for AI-assisted work.
 
-Titles and numbers set in `config.js` update the home page, the timeline, the radio edit and each project header automatically.
+## Tracks
 
-## Adding images
-1. Make a folder `img/` and put your screens in it, ideally as `.webp`, about 1600px wide.
-2. In a project page, find a slot and add an image inside it:
-   `<div class="slot"><img src="../img/project-1/interface-final.webp" alt="Describe the screen"></div>`
-   You can delete the `<div class="ph">…</div>` placeholder text next to it.
-3. Dry / wet frames have two slots: `.dry` for the before or wireframe, `.wet` for the final.
-4. Home page cover images: set `cover: 'img/project-1/cover.webp'` on the project in `config.js`.
-5. Crate sleeves: set `cover: 'img/crate/release-1.webp'` in `config.js`.
+| | Project | What it shows |
+| --- | --- | --- |
+| 01 | [**token-guard**](https://github.com/akif-abbas/token-guard) | Three-layer design tokens, a context file for AI agents, and a verifier that catches made-up tokens and raw colours before a person reviews the code. A public rebuild of the pattern from my Damen work. |
+| 02 | [**MyDamen-KnowledgeBase**](https://github.com/akif-abbas/MyDamen-KnowledgeBase) | A customer portal page taken from Figma to live front end in one Cursor session, deployed with GitHub Actions. The test case for my graduation thesis. [Live page](https://akif-abbas.github.io/MyDamen-KnowledgeBase/) |
+| 03 | [**akifabbas.com**](https://akifabbas.com) | My portfolio. A static multi-page site built like a music session, with light and dark modes in four languages. |
 
-## Shortcuts built in
-Space plays the loop, 1 to 4 open projects, ← → move between sections or projects, R switches radio edit and extended mix, ? shows the list.
+## How I use AI, and where I don't
 
-## Logo
-- `assets/logo.svg` is the Eye contact mark on a transparent background, for your CV, LinkedIn banner or email signature.
-- `assets/favicon.svg` is the browser tab icon.
-- On the site the mark is drawn by `assets/brand.js`. Put `<span data-mark></span>` anywhere to add one, and its eyes will follow the cursor. `<div data-label></div>` adds the spinning record label and `<div data-tracklist></div>` adds the A1 / A2 sticker.
+I use it to get from a validated design to working code faster, to structure context so an agent stops guessing, and to test what it produces against the system it was supposed to follow.
 
-## About photo
-- `assets/img/akif.webp` is your portrait, with a 900px version for phones. The site cuts it into strips in the browser, so you only ever replace this one image.
-- To swap the photo, replace both files (same names, full size and 900px) with a new portrait on a dark background.
-- The tracklist lines and the full notes text live in the About section of `index.html`.
+I don't use it for talking to users, for naming and structuring a design system, for the final visual and craft calls, or for anything that goes live without a check. Those decisions stay with a person, and the verifier in token-guard exists because of the last one.
 
-## Recruiter details (config.js)
-- `lookingFor` sets the three boxes above the contact buttons and on the radio edit.
-- `timelineYears` writes the years along the top of the Work timeline.
-- `quote` shows a short quote in About once `text` is filled in. Leave it empty and the block stays hidden.
-- LinkedIn, CV and SoundCloud buttons stay hidden until you replace `#` with a real link, so visitors never hit a dead end.
-- `assets/og-image.png` is the preview image LinkedIn, WhatsApp and email show when someone shares your link.
+## Toolkit
 
-## Light and dark mode
-- Everyone starts in dark mode. The sun and moon button switches to light, and the choice is remembered.
-- Light mode colours live in `assets/site.css` under `[data-theme="light"]`.
+**Design and research:** Figma, FigJam, Tokens Studio, Miro, usability testing, service blueprints, workshops with stakeholders<br>
+**Build:** HTML and CSS daily, JavaScript, Python when a task needs it, Storybook, GitHub Actions<br>
+**AI:** Cursor, Claude Code, MCP servers, context engineering, testing agent output for failure modes
 
-## Languages
-- English is at the site root. Dutch, Azerbaijani and Russian are generated into `nl/`, `az/` and `ru/`.
-- Do not edit the files inside `nl/`, `az/` or `ru/` by hand. Edit the English pages and `translations.py`, then rebuild (ask Claude, or run `python3 build_i18n.py path/to/site`).
-- Project case study text stays in English until you add translated versions to `translations.py`.
-- Russian uses the Roboto Flex font, because Archivo has no Cyrillic letters.
+## Now
+
+Graduated in Communication and Multimedia Design (UX) from The Hague University of Applied Sciences in July 2026. Following a master's in project management alongside work. Based in Rotterdam, available now, and looking for a junior role in the Netherlands across UX, design systems and design engineering.
+
+[akifabbas.com](https://akifabbas.com) · [LinkedIn](https://www.linkedin.com/in/akif-abbas) · akif.abbas25@gmail.com
